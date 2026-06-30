@@ -1,0 +1,715 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics in Daily Life - Mastery Test</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Afacad+Flux:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #f7f9fc;
+            --primary-color: #bc84ee;
+            --accent-color: #ff823a;
+            --success-color: #2ec4b6;
+            --danger-color: #ff5a5f;
+            --dark-color: #1e293b;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Afacad Flux', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+            padding: 20px 10px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            padding: 30px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative Background Elements */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(188, 132, 238, 0.15);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container::after {
+            content: '';
+            position: absolute;
+            bottom: -150px;
+            left: -150px;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: rgba(255, 130, 58, 0.1);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .header {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed rgba(30, 41, 59, 0.1);
+        }
+
+        h1 {
+            font-family: 'Comfortaa', cursive;
+            font-size: 32px;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #64748b;
+        }
+
+        /* Name Input Section */
+        .student-info {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .student-info label {
+            font-size: 18px;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .student-info input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .student-info input:focus {
+            border-color: var(--primary-color);
+        }
+
+        /* Question Cards */
+        .question-card {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 24px;
+            padding: 25px;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .question-card:hover {
+            border-color: rgba(188, 132, 238, 0.5);
+        }
+
+        .question-num {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+
+        .options-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 14px 20px;
+            border: 2px solid #f1f5f9;
+            background: #f8fafc;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .option:hover {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 15px;
+            transform: scale(1.3);
+            accent-color: var(--primary-color);
+        }
+
+        /* Selected option state */
+        .option.selected {
+            border-color: var(--primary-color);
+            background: rgba(188, 132, 238, 0.08);
+        }
+
+        /* Correct and Wrong States (After Submission) */
+        .option.correct {
+            border-color: var(--success-color) !important;
+            background: rgba(46, 196, 182, 0.1) !important;
+            color: #0f766e !important;
+            font-weight: 600;
+        }
+
+        .option.wrong {
+            border-color: var(--danger-color) !important;
+            background: rgba(255, 90, 95, 0.1) !important;
+            color: #9f1239 !important;
+        }
+
+        /* Submit Button */
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary-color), #a855f7);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 20px;
+            font-weight: 700;
+            font-family: 'Comfortaa', cursive;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(188, 132, 238, 0.3);
+            transition: all 0.2s;
+            margin-top: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px rgba(188, 132, 238, 0.4);
+        }
+
+        /* Results Modal / Banner */
+        .results-box {
+            display: none;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: white;
+            padding: 30px;
+            border-radius: 24px;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .results-box h2 {
+            font-family: 'Comfortaa', cursive;
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: var(--accent-color);
+        }
+
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 4px solid var(--accent-color);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 20px auto;
+        }
+
+        .score-num {
+            font-size: 38px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .score-total {
+            font-size: 16px;
+            opacity: 0.7;
+        }
+
+        .feedback-text {
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Physics in Daily Life</h1>
+            <p class="subtitle">Mastery Test (30 Questions)</p>
+        </div>
+
+        <!-- Student Info -->
+        <div class="student-info">
+            <label for="student-name">Ipasulat ang Pangalan Dito:</label>
+            <input type="text" id="student-name" placeholder="Pangalan ng estudyante..." required>
+        </div>
+
+        <!-- Results Banner -->
+        <div class="results-box" id="results-area">
+            <h2 id="student-greeting">Congratulations!</h2>
+            <p id="completion-message">Matagumpay mong natapos ang pagsusulit.</p>
+            <div class="score-circle">
+                <span class="score-num" id="final-score">0</span>
+                <span class="score-total">over 30</span>
+            </div>
+            <p class="feedback-text" id="score-feedback"></p>
+        </div>
+
+        <!-- Quiz Form -->
+        <form id="quiz-form">
+            <div id="questions-container">
+                <!-- Questions will be injected here dynamically by JavaScript -->
+            </div>
+            
+            <button type="submit" class="btn-submit" id="btn-action">Submit Answers</button>
+        </form>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                q: "Ano ang pangunahing pinag-aaralan sa Physics pagdating sa mga bagay sa ating paligid?",
+                options: [
+                    "Kung paano ginagawa ang mga kemikal sa laboratoryo",
+                    "How things move and interact",
+                    "Ang paglaki ng mga halaman sa iba't ibang panahon",
+                    "Ang pagbabago ng klima sa buong mundo"
+                ],
+                correct: 1
+            },
+            {
+                q: "Kapag nagbukas ka ng pinto, sumakay ng tricycle, o naglakad, anong science branch ang kasangkot sa mga galaw na ito?",
+                options: ["Biology", "Physics", "Geology", "Anatomy"],
+                correct: 1
+            },
+            {
+                q: "Ano ang isa pang tawag sa Newton's First Law of Motion?",
+                options: ["Law of Acceleration", "Law of Action-Reaction", "Law of Inertia", "Law of Gravity"],
+                correct: 2
+            },
+            {
+                q: "Ano ang isinasaad ng Law of Inertia tungkol sa mga bagay na hindi gumagalaw o kasalukuyang nagpapatuloy sa paggalaw?",
+                options: [
+                    "Bigla na lang silang hihinto nang walang dahilan.",
+                    "Objects stay still or keep moving unless something acts on them.",
+                    "Palagi silang bibilis kahit walang tumutulak.",
+                    "Nagbabago ang kanilang timbang depende sa bilis ng galaw."
+                ],
+                correct: 1
+            },
+            {
+                q: "Kapag biglang huminto ang isang jeepney, bakit sumasama o sumusulong ang katawan mo pasulong?",
+                options: [
+                    "Dahil sa Law of Inertia, dahil \"gusto\" ng katawan mo na magpatuloy sa paggalaw.",
+                    "Dahil sa Law of Acceleration na nagpapabilis sa iyo.",
+                    "Dahil hinuhila ka ng gravity pabalik sa upuan.",
+                    "Dahil sa reaction force ng gulong ng jeepney."
+                ],
+                correct: 0
+            },
+            {
+                q: "Anong formula ang nagpapakita sa Newton's Second Law o Law of Acceleration?",
+                options: ["F = m / a", "F = ma", "E = mc²", "P = mg"],
+                correct: 1
+            },
+            {
+                q: "Kung gagamit ka ng parehong lakas, bakit mas madaling itulak ang isang empty shopping cart kaysa sa shopping cart na punong-puno ng grocery?",
+                options: [
+                    "Dahil mas mababa ang friction ng empty cart.",
+                    "Dahil ayon sa Law of Acceleration, mas mabilis gumalaw ang bagay kapag mas magaan ang mass nito.",
+                    "Dahil walang momentum ang shopping cart na may laman.",
+                    "Dahil kusang gumagalaw ang gulong ng empty cart."
+                ],
+                correct: 1
+            },
+            {
+                q: "Anong batas ng mosyon ang nagsasabi na \"For every action force, there is an equal and opposite reaction\"?",
+                options: ["First Law of Motion", "Second Law of Motion", "Third Law of Motion", "Law of Universal Gravitation"],
+                correct: 2
+            },
+            {
+                q: "Kapag tumalon ka palayo mula sa isang maliit na bangka, bakit napapansin mong umaatras o gumagalaw pabalik ang bangka?",
+                options: [
+                    "Dahil sa Law of Inertia ng tubig.",
+                    "Dahil sa Law of Acceleration ng iyong timbang.",
+                    "Dahil sa Law of Action-Reaction—ang pagtulak mo pasulong ay may katapat na reaksyon pabalik sa bangka.",
+                    "Dahil nawalan ng balanse ang bangka sa ilalim."
+                ],
+                correct: 2
+            },
+            {
+                q: "Ano ang pangunahing kailangan upang magsimula ang kahit anong uri ng paggalaw o movement?",
+                options: ["Friction", "Force", "Speed", "Gravity"],
+                correct: 1
+            },
+            {
+                q: "Ano ang tamang depinisyon ng Friction?",
+                options: [
+                    "Isang uri ng enerhiya na nagmumula sa mga saksakan ng kuryente.",
+                    "A force that resists movement between two surfaces.",
+                    "Isang batas na nagpapanatili sa isang bagay na nakatigil.",
+                    "Ang kabuuang bigat ng isang solidong materyal."
+                ],
+                correct: 1
+            },
+            {
+                q: "Sa anong direksyon umaakto ang friction force kapag may isang bagay na itinutulak o pinapagalaw?",
+                options: [
+                    "Kasabay palagi sa direksyon ng pushing force.",
+                    "It acts opposite to the direction of motion.",
+                    "Paikot sa gilid ng itinutulak na bagay.",
+                    "Paitaas palagi papunta sa atmospera."
+                ],
+                correct: 1
+            },
+            {
+                q: "Sa paanong paraan nagiging \"helpful\" o kapaki-pakinabang ang friction sa ating paglalakad?",
+                options: [
+                    "Pinapakinis nito ang ilalim ng ating mga sapatos.",
+                    "It keeps your shoes from slipping when you walk.",
+                    "Pinapagaan nito ang bigat ng ating hakbang.",
+                    "Binabawasan nito ang pagod ng ating mga kalamnan."
+                ],
+                correct: 1
+            },
+            {
+                q: "Kailan naman nagiging \"troublesome\" o nagiging problema ang friction sa mga makinarya?",
+                options: [
+                    "Kapag pinapatakbo nito ang kuryente nang masyadong mabilis.",
+                    "It makes machine parts heat up or wear out.",
+                    "Kapag pinipigilan nitong gumana ang mga sound waves.",
+                    "Kapag nawawalan ng magnetic attraction ang mga bakal."
+                ],
+                correct: 1
+            },
+            {
+                q: "Ano ang mararamdaman mo sa iyong mga palad kapag mabilis mo itong ikinusko o pinag-rub sa isa't isa?",
+                options: [
+                    "Biglang lalamig ang iyong balat.",
+                    "Makakaramdam ka ng warmth o init dahil sa friction.",
+                    "Makararanas ka ng mahinang electric shock.",
+                    "Walang anumang pisikal na pagbabago."
+                ],
+                correct: 1
+            },
+            {
+                q: "Sa pag-rub ng iyong mga kamay, anong partikular na energy transformation ang nagaganap?",
+                options: [
+                    "Light energy turning into sound energy.",
+                    "Mechanical energy turning into heat energy dahil sa friction.",
+                    "Chemical energy turning into electrical energy.",
+                    "Sound energy turning into mechanical energy."
+                ],
+                correct: 1
+            },
+            {
+                q: "Ano ang ibig sabihin ng \"Energy\" sa larangan ng Science?",
+                options: [
+                    "Ang sukat ng bilis ng isang tumatakbong sasakyan.",
+                    "It's the ability to do work o ang kakayahang magpatakbo ng mga bagay.",
+                    "Ang puwersa na pumipigil sa pagdausdos ng dalawang ibabaw.",
+                    "Ang gravitational pull ng isang planeta."
+                ],
+                correct: 1
+            },
+            {
+                q: "Alin sa mga sumusunod ang pangunahing batas ng enerhiya pagdating sa paglikha o pagsira nito?",
+                options: [
+                    "Energy can be created but it can never be destroyed.",
+                    "Energy can be destroyed but it can never be created.",
+                    "Energy can't be created or destroyed, but it changes form all the time.",
+                    "Energy always stays in one single form and never changes."
+                ],
+                correct: 2
+            },
+            {
+                q: "Kapag nagbukas ka ng Television (TV), anong pagbabago ng enerhiya ang nagaganap mula sa saksakan?",
+                options: [
+                    "Chemical Energy -> Mechanical Energy",
+                    "Electrical Energy -> Sound Energy and Light Energy",
+                    "Mechanical Energy -> Chemical Energy",
+                    "Light Energy -> Nuclear Energy"
+                ],
+                correct: 1
+            },
+            {
+                q: "Saan nagmumula ang enerhiya ng isang Flashlight upang makalikha ito ng liwanag?",
+                options: [
+                    "Mula sa electrical grid ng bahay.",
+                    "Mula sa Chemical Energy na nakaimbak sa mga baterya nito.",
+                    "Mula sa sound waves na ginagawa ng switch.",
+                    "Mula sa mechanical energy ng paghawak dito."
+                ],
+                correct: 1
+            },
+            {
+                q: "Kapag ikaw ay nagluluto ng kanin gamit ang rice cooker (Cooking rice), anong energy change ang nangyayari?",
+                options: ["Electrical -> Sound", "Chemical -> Light", "Electrical -> Heat", "Mechanical -> Sound"],
+                correct: 2
+            },
+            {
+                q: "Sa pagsakay o pagpapatakbo ng bisikleta (Riding a bicycle), saan galing ang mechanical energy na ginagamit sa pagpedal?",
+                options: [
+                    "Mula sa friction ng gulong sa semento.",
+                    "Mula sa Chemical Energy ng pagkaing kinain ng tao na nagiging pagkain ng muscles.",
+                    "Mula sa init na galing sa sikat ng araw.",
+                    "Mula sa electrical current ng bakal."
+                ],
+                correct: 1
+            },
+            {
+                q: "Kapag nagpapatugtog ka ng musika sa iyong smartphone, anong conversion ng enerhiya ang nakikita sa speaker nito?",
+                options: ["Electrical -> Sound", "Chemical -> Light", "Mechanical -> Electrical", "Heat -> Sound"],
+                correct: 0
+            },
+            {
+                q: "Ayon sa mga prinsipyo ng siyensya, sumusunod ba ang katawan ng tao sa mga batas ng physics?",
+                options: [
+                    "Hindi, dahil ang mga tao ay may buhay at hindi katulad ng mga makina.",
+                    "Oo, maging ang ating mga katawan ay sumusunod sa laws of physics sa bawat galaw.",
+                    "Tanging ang mga buto lamang ang sumusunod ngunit hindi ang mga kalamnan.",
+                    "Depende lamang kung ang tao ay atleta o mabilis kumilos."
+                ],
+                correct: 1
+            },
+            {
+                q: "Ano ang nagsisilbing \"levers\" sa loob ng ating katawan upang magawang maikilos o maigalaw ang ating mga buto?",
+                options: ["Ang ating mga ugat (veins)", "Ang ating mga kalamnan (muscles)", "Ang ating balat (skin)", "Ang ating mga joints lamang"],
+                correct: 1
+            },
+            {
+                q: "Paano itinutulak ng ating puso (heart) ang dugo upang umikot sa buong bahagi ng ating katawan?",
+                options: [
+                    "Gumagamit ito ng electrical sparks mula sa utak.",
+                    "It pushes blood using pressure—acting like a natural pump.",
+                    "Sa pamamagitan ng direktang friction sa pagitan ng mga organ.",
+                    "Gumagamit ito ng mechanical pulling waves mula sa baga."
+                ],
+                correct: 1
+            },
+            {
+                q: "Saan nakasalalay ang ating kakayahang tumayo, maglakad, o sumayaw nang tuwid at hindi natutumba?",
+                options: [
+                    "Sa bilis ng ating paghinga.",
+                    "Sa ating center of gravity na nagpapanatili ng ating balance.",
+                    "Sa dami ng natitirang electrical charge sa ating mga kamay.",
+                    "Sa kapal ng suwelas ng ating sapatos."
+                ],
+                correct: 1
+            },
+            {
+                q: "Kung susubukan mong tumayo gamit ang isang paa lamang sa loob ng 10 segundo, ano ang tinutulungan nitong mapanatili sa iyong katawan?",
+                options: [
+                    "Ang iyong blood pressure.",
+                    "Ang iyong balance o timbang.",
+                    "Ang temperatura ng iyong muscles.",
+                    "Ang bilis ng chemical transformation sa tiyan."
+                ],
+                correct: 1
+            },
+            {
+                q: "Ano ang posibleng mangyari sa iyong posisyon kapag biglang nag-shift o naiba ang pwesto ng iyong center of gravity?",
+                options: [
+                    "Biglang hihinto ang pagtibok ng iyong puso.",
+                    "Maapektuhan ang iyong balanse at maaari kang matumba o madulas.",
+                    "Magbabago ang anyo ng iyong mechanical energy tungo sa light energy.",
+                    "Kakailanganin mong magkiskis ng kamay upang uminit ang katawan."
+                ],
+                correct: 1
+            },
+            {
+                q: "Bilang buod, ano ang pinakamahalagang aral na ipinapakita ng physics sa pang-araw-araw nating buhay?",
+                options: [
+                    "Physics explains not just machines, but also how our own bodies move.",
+                    "Ang enerhiya ay maaaring maglaho kapag matagal nang ginagamit.",
+                    "Walang kinalaman ang puwersa o force sa pagpapatakbo ng mundo.",
+                    "Ang friction ay palaging masama at walang naitutulong sa tao."
+                ],
+                correct: 0
+            }
+        ];
+
+        const container = document.getElementById('questions-container');
+
+        // Render questions
+        quizData.forEach((data, qIndex) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.id = `q-card-${qIndex}`;
+
+            const numLabel = document.createElement('span');
+            numLabel.className = 'question-num';
+            numLabel.innerText = `Question ${qIndex + 1}`;
+
+            const text = document.createElement('div');
+            text.className = 'question-text';
+            text.innerText = data.q;
+
+            const list = document.createElement('ul');
+            list.className = 'options-list';
+
+            data.options.forEach((opt, oIndex) => {
+                const li = document.createElement('li');
+                li.className = 'option';
+                li.id = `opt-${qIndex}-${oIndex}`;
+
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = `question-${qIndex}`;
+                radio.value = oIndex;
+                radio.required = true;
+
+                // Handle visual selection class
+                radio.addEventListener('change', () => {
+                    document.querySelectorAll(`[name="question-${qIndex}"]`).forEach(r => {
+                        r.parentElement.classList.remove('selected');
+                    });
+                    if (radio.checked) {
+                        li.classList.add('selected');
+                    }
+                });
+
+                li.appendChild(radio);
+                li.appendChild(document.createTextNode(opt));
+                list.appendChild(li);
+            });
+
+            card.appendChild(numLabel);
+            card.appendChild(text);
+            card.appendChild(list);
+            container.appendChild(card);
+        });
+
+        // Form submission and scoring
+        document.getElementById('quiz-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const studentName = document.getElementById('student-name').value.trim();
+            if (!studentName) {
+                alert("Mangyaring isulat muna ang iyong pangalan sa itaas!");
+                document.getElementById('student-name').focus();
+                return;
+            }
+
+            let score = 0;
+
+            // Grade questions and update classes
+            quizData.forEach((data, qIndex) => {
+                const selectedInput = document.querySelector(`input[name="question-${qIndex}"]:checked`);
+                const selectedVal = selectedInput ? parseInt(selectedInput.value) : -1;
+
+                // Disable inputs
+                document.querySelectorAll(`input[name="question-${qIndex}"]`).forEach(input => {
+                    input.disabled = true;
+                });
+
+                // Style correct and wrong answers
+                data.options.forEach((_, oIndex) => {
+                    const optEl = document.getElementById(`opt-${qIndex}-${oIndex}`);
+                    optEl.classList.remove('selected');
+                    
+                    if (oIndex === data.correct) {
+                        optEl.classList.add('correct');
+                    } else if (oIndex === selectedVal) {
+                        optEl.classList.add('wrong');
+                    }
+                });
+
+                if (selectedVal === data.correct) {
+                    score++;
+                }
+            });
+
+            // Display Results
+            document.getElementById('student-greeting').innerText = `Galing! ${studentName}`;
+            document.getElementById('final-score').innerText = score;
+
+            let feedback = "";
+            if (score === 30) {
+                feedback = "Perfect Score! Napakahusay mo! 🌟";
+            } else if (score >= 25) {
+                feedback = "Excellent Work! Napakagaling ng pagka-unawa mo sa Physics! 👍";
+            } else if (score >= 18) {
+                feedback = "Good Job! Malaki ang iyong alam sa pang-araw-araw na Physics.";
+            } else {
+                feedback = "Keep trying! Pwede mo pang pag-aralan muli ang mga aralin para sa mas mataas na score.";
+            }
+            document.getElementById('score-feedback').innerText = feedback;
+
+            // Scroll to results
+            const resultsBox = document.getElementById('results-area');
+            resultsBox.style.display = 'block';
+            resultsBox.scrollIntoView({ behavior: 'smooth' });
+
+            // Disable submit button
+            const btn = document.getElementById('btn-action');
+            btn.disabled = true;
+            btn.innerText = "Exam Completed";
+            btn.style.background = "#64748b";
+            btn.style.boxShadow = "none";
+            btn.style.cursor = "default";
+        });
+    </script>
+</body>
+</html>
+
+```
